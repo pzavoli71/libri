@@ -25,7 +25,7 @@ class BaseController  extends Controller{
                     'digitsOptional' => false,
                     'radixPoint' => ',',
                     'groupSeparator' => '.',
-                    'autoGroup' => true,
+                    'autoGroup' => true,  
                     'removeMaskOnSubmit' => true,
                     ]];
     public static $MASK_INTEGER_PARAMS_WIDGET = [
@@ -36,6 +36,7 @@ class BaseController  extends Controller{
                     'radixPoint' => ',',
                     'groupSeparator' => '.',
                     'autoGroup' => true,
+                    'autoUnmask' => true,    
                     'removeMaskOnSubmit' => true,
                     ]];
     public $DatiCombo = [];

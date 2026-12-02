@@ -35,7 +35,7 @@ use Yii;
  */
 class CollanaController extends BaseController
 {
-	public $layout = "main";
+	public $layout = "mainform";
 	/**
 	* @inheritDoc
 	*/

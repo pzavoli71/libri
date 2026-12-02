@@ -163,7 +163,7 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
     ]) ?-->
 
     <p style="margin-bottom:0px; margin-top:5px">
-		<?php echo frontend\controllers\BaseController::linkwin('Aggiungi|fa-plus', 'libro/collana/create', [], 'Inserisci un nuovo elemento','document.location.reload(false)',['windowtitle'=>'Prova','windowwidth'=>'700']); ?>
+		<?php echo frontend\controllers\BaseController::linkwin('Aggiungi|fa-plus', 'libro/collana/create', ['IdQuiz'=>$riga->IdQuiz], 'Inserisci un nuovo elemento','document.location.reload(false)',['windowtitle'=>'Prova','windowwidth'=>'700']); ?>
 		<!--a class="btn btn-success" onclick="apriForm(this, '/index.php?r=quiz/create')" href="javascript:void(0)" title="Update" aria-label="Update" data-pjax="0"><span class="fas fa-plus" aria-hidden="true"></span>Create Collana</a-->	
     </p>
 
@@ -192,7 +192,7 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
 				</td>   
 				<td><span class="headcol">IdCollana:</span><?= $riga->IdCollana ?></td>
 				<td><span class="headcol">DsCollana:</span><?= $riga->DsCollana ?></td>
-				<td><span class="headcol">TpArgomento:</span><?= $riga->TpArgomento?> <?=$riga->tipoargomento->DsArgomento ?></td>
+				<td><span class="headcol">TpArgomento:</span><?= $riga->TpArgomento?> <?=$riga->TipoArgomento->nome ?></td>
 		
 			<!--td-->
 				<!-- Scommentare per richiamare un comando sulla riga -->

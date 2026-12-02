@@ -60,7 +60,7 @@ class TipoArgomento extends \common\models\BaseModel
      */
     public function getCollana()
     {
-        return $this->hasMany(\common\models\libro\Collana::class,  ['' => '']);
+        return $this->hasMany(\common\models\libro\Collana::class,  ['TpArgomento' => 'TpArgomento']);
     }    
 
     /**

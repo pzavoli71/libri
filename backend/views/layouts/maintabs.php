@@ -84,8 +84,9 @@ $this->registerMetaTag(['name' => 'theme-color', 'content' => '#ffffff']);
         $menuItems[] = ['label' => 'Tipi libro', 'url' => ['/libro/tipolibro/lista','IdProfilo' => Yii::$app->user->identity->profilo->IdProfilo]];        
         $menuItems[] = ['label' => 'Tipi Argomento', 'url' => ['/libro/tipoargomento/lista','IdProfilo' => Yii::$app->user->identity->profilo->IdProfilo]];        
         $menuItems[] = ['label' => 'Collane', 'url' => ['/libro/collana/lista','IdProfilo' => Yii::$app->user->identity->profilo->IdProfilo]];        
+        $menuItems[] = ['label' => 'Tags', 'url' => ['/libro/tipotag/lista','IdProfilo' => Yii::$app->user->identity->profilo->IdProfilo]];        
         
-        $menuItems[] = ['label' => 'Modifica profilo', 'url' => ['/abilitazione/profilo/view','IdProfilo' => Yii::$app->user->identity->profilo->IdProfilo]];        
+        
         $menuItems[] = ['label' => 'Utenti', 'url' => ['/user/lista']];        
         $menuItems[] = ['label' => 'Transazioni', 'url' => ['/abilitazione/ztrans/lista']];   
         $menuItems[] = ['label' => 'Gruppi di utenti', 'url' => ['/abilitazione/zgruppo/lista']];   

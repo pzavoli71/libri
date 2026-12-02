@@ -42,6 +42,23 @@ $this->params['home'] = Url::to(['/libro/collana/view','IdCollana'=>$model->IdCo
 			]                
 	); ?>
 	
+	<?= $form->field($model,'TpArgomento')->widget(AutocompleteDropdown::className(), [
+                'source' => Url::toRoute('/libro/collana/combo'),
+                'autocompleteOptions' => ['placeholder'=>'Cerca soggetto...'],				
+                'textValue' => $model->soggetto->Cognome . ' ' . $model->soggetto->Nome,
+                'callbackBeforeSend'=>'function(dati, term) {
+                    dati.IdSocieta = 1;
+                }',
+                'callRenderItem' => 'function(ul, item) {
+                    return $( "<li>" ).append( "<div>" + item.id + "<br>" + item.value + "</div>" ).appendTo( ul );
+                }',
+                'callAfterSelect' => 'function(event, ui) {
+                    $( "#prova" ).val( ui.item.value );
+                    return false;
+                }',
+            
+        ]) ?>
+	
 
 	
 	<!--?= $form->field($model, 'imageFile')->fileInput() ?--> <!-- Scommentare per fare fileupload -->
