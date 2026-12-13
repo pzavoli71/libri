@@ -252,15 +252,15 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
 		<table class="tabLista kv-grid-table table table-bordered table-striped kv-table-wrap"> 
 		<tr >
 			<th style="min-width:180px"></th>
-			<th data-nomecol='IdLibro'>IdLibro</th>
-			<th data-nomecol='TitoloLibro'>TitoloLibro</th>
-			<th data-nomecol='DescLibro'>DescLibro</th>
-			<th data-nomecol='AnnoLibro'>AnnoLibro</th>
-			<th data-nomecol='MeseLibro'>MeseLibro</th>
-			<th data-nomecol='NumeroRivista'>NumeroRivista</th>
-			<th data-nomecol='NumeroVolume'>NumeroVolume</th>
-			<th data-nomecol='IdCollana'>IdCollana</th>
-			<th data-nomecol='TpLibro'>TpLibro</th>
+			<th data-nomecol='IdLibro'>Id Libro</th>
+			<th data-nomecol='TitoloLibro'>Titolo</th>
+			<th data-nomecol='DescLibro'>Descrizione</th>
+			<th data-nomecol='MeseLibro'>Mese</th>
+			<th data-nomecol='NumeroRivista'>Numero Rivista</th>
+			<th data-nomecol='NumeroVolume'>Numero Volume</th>
+			<th data-nomecol='IdCollana'>Collana</th>
+			<th data-nomecol='TpLibro'>Tipo</th>
+			<th data-nomecol='Tags'>Tags</th>
 
 		</tr>
 		<!--td> Per i comandi sulla riga
@@ -274,16 +274,23 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
 				<td class="tdbottonifrontali"><?= showToggleInrelations($riga,$pos,true) ?>
 					<?php echo common\controllers\BaseController::linkwin('Edit|fa-edit', 'libro/tomo/view', ['IdLibro'=>$riga->IdLibro], 'Apri per modifica','document.location.reload(false)',['windowtitle'=>'Inserisci i parametri','windowwidth'=>'700']); ?>
 				</td>   
-				<td><span class="headcol">IdLibro:</span><?= $riga->IdLibro ?></td>
-				<td><span class="headcol">TitoloLibro:</span><?= $riga->TitoloLibro ?></td>
-				<td><span class="headcol">DescLibro:</span><?= $riga->DescLibro ?></td>
-				<td><span class="headcol">AnnoLibro:</span><?= $riga->AnnoLibro ?></td>
-				<td><span class="headcol">MeseLibro:</span><?= $riga->MeseLibro ?></td>
-				<td><span class="headcol">NumeroRivista:</span><?= $riga->NumeroRivista ?></td>
-				<td><span class="headcol">NumeroVolume:</span><?= $riga->NumeroVolume ?></td>
-				<td><span class="headcol">IdCollana:</span><?= $riga->IdCollana?> <?=$riga->collana->DsCollana ?></td>
-				<td><span class="headcol">TpLibro:</span><?= $riga->TpLibro?> <?=$riga->tipolibro->DsTipoLibro ?></td>
-		
+				<td><span class="headcol">Id:</span><?= $riga->IdLibro ?></td>
+				<td><span class="headcol">Titolo:</span><?= $riga->TitoloLibro ?></td>
+				<td><span class="headcol">Descrizione:</span><?= $riga->DescLibro ?></td>
+				<td><span class="headcol">Mese:</span><?= $riga->MeseLibro ?>/<?= $riga->AnnoLibro ?></td>
+				<td><span class="headcol">Numero Rivista:</span><?= $riga->NumeroRivista ?></td>
+				<td><span class="headcol">Numero Volume:</span><?= $riga->NumeroVolume ?></td>
+				<td><span class="headcol">Collana:</span><?=$riga->collana->DsCollana ?></td>
+				<td><span class="headcol">Tipo:</span><?=$riga->tipolibro->DsTipoLibro ?></td>
+		                <td>
+                                <?php $precval = 0;
+                                    foreach ($riga->librotag as $value) {
+                                    if ($value->tag->TpTag === 1 && $precval != $value->tag->IdTag) {
+                                        echo($value->tag->NomeTag . ', ');                           
+                                        $precval = $value->tag->IdTag;
+                                    }
+                                }?>                                    
+                                </td>
 			<!--td class="tdbottoni"-->
 				<!--?= showToggleInrelations($riga,$pos,true) ?-->
 				<!-- Scommentare per richiamare un comando sulla riga -->
@@ -346,20 +353,7 @@ function RelazioniTomo($riga, $rigapos) { ?>
 		</div>
 		<?php RelazioneTomo_Contenuto($riga,$rigapos) ?>
 		</div>
-				
-    <div style="margin-left:20px;" id="divRel_Tomo_LibroTag_<?=$rigapos?>" class="divRelazione" chiave="<?=$riga->IdLibro?>" nomepdc="libro\Tomo" nomerelaz="Tomo_LibroTag">
-		<div class="titolorelaz"><a class="refresh_btn cis-button btn_riga" href="javascript:void(0)" onclick="caricaRelazione(this)">
-			<i class="fa fa-sync"></i>
-		</a>
-		<?php echo common\controllers\BaseController::linkwin('Aggiungi un LibroTag|fa-plus', 'libro/librotag/create', [], 'Apri per inserimento','caricaRelazione(this.atag)',['windowtitle'=>'Inserisci i parametri','windowwidth'=>'700']); ?>
-		&#xA0;
-		<span class="titolo1">Relazione LibroTag</span>
-		<div class="btn_minimax" title="Minimizza"><i class="fa fa-window-minimize"></i></div>
-		</div>
-		<?php RelazioneTomo_LibroTag($riga,$rigapos) ?>
-		</div>
 		
-
     </td>
 	</tr>
 <?php } ?>
@@ -398,59 +392,21 @@ function RelazioneTomo_LibroTag($riga, $rigapos, $loadable = false) { ?>
 		
 
 <?php 
-function IntestaTabellaTipoLibro() { ?>
-<tr>
-<th style="min-width:180px"></th>
-
-     <th data-nomecol="TpLibro" >TpLibro</th>
-
-     <th data-nomecol="DsTipoLibro" >DsTipoLibro</th>
-
-</tr>
-<?php } ?>	
-
-
-<!-- ============================================ -->
-<!--    Righe tabella                             -->
-<!-- ============================================ -->
-<?php 
-function RecordTipoLibro($rigarel, $pos) { ?>
-
-   <tr id='RigaTipoLibro_<?=$pos?>' chiave='<?=$rigarel->TpLibro?>' class="<?=fmod($pos,2) == 1?'rigaDispari':'rigaPari'; ?>">
-		<td class="tdbottonifrontali"><?= showToggleInrelations($rigarel,$pos,true) ?>	
-			<?php echo common\controllers\BaseController::linkwin('Edit|fa-edit', 'libro/tipolibro/view', ['TpLibro'=>$rigarel->TpLibro], 'Apri per modifica','caricaRelazione(this.atag)',['windowtitle'=>'Inserisci i parametri','windowwidth'=>'700']); ?>
-		</td>
-
-		<td><span class="headcol">TpLibro:</span><?=$rigarel->TpLibro?></td>
-
-		<td><span class="headcol">DsTipoLibro:</span><?=$rigarel->DsTipoLibro?></td>
-
-		<!--td class="tdbottoni"-->
-			<!--?= showToggleInrelations($rigarel,$pos,true) ?-->	
-		
-		<!--/td-->
-		</tr >
-
-	<!-- RelazioniTipoLibro($rigarel,$pos)-->
-<?php } ?>	
-
-		
-
-<?php 
 function IntestaTabellaContenuto() { ?>
 <tr>
 <th style="min-width:180px"></th>
 
-     <th data-nomecol="IdContenuto" >IdContenuto</th>
+     <th data-nomecol="IdContenuto" >Id. Contenuto</th>
 
-     <th data-nomecol="TitoloContenuto" >TitoloContenuto</th>
+     <th data-nomecol="TitoloContenuto" >Titolo</th>
 
-     <th data-nomecol="DescContenuto" >DescContenuto</th>
+     <th data-nomecol="DescContenuto" >Descrizione</th>
 
      <th data-nomecol="Pagina" >Pagina</th>
 
-     <th data-nomecol="NotaContenuto" >NotaContenuto</th>
-
+     <th data-nomecol="NotaContenuto" >Nota Contenuto</th>
+     
+     <th>Tags</th>
 </tr>
 <?php } ?>	
 
@@ -476,6 +432,15 @@ function RecordContenuto($rigarel, $pos) { ?>
 
 		<td><span class="headcol">NotaContenuto:</span><?=$rigarel->NotaContenuto?></td>
 
+                <td>
+                               <?php $precval = 0;
+                                    foreach ($rigarel->librotag as $value) {
+                                    if ($value->tag->TpTag === 1 && $precval != $value->tag->IdTag) {
+                                        echo($value->tag->NomeTag . ', ');                           
+                                        $precval = $value->tag->IdTag;
+                                    }
+                                }?>                   
+                </td>
 		<!--td class="tdbottoni"-->
 			<!--?= showToggleInrelations($rigarel,$pos,true) ?-->	
 		

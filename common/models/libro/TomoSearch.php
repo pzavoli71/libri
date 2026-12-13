@@ -14,8 +14,10 @@ use yii\widgets\DetailView;
 
 class TomoSearch extends Tomo
 {
-	
-	public static function tableName()
+    public $ContenutoSearch = "";
+    public $TagSearch = "";
+    
+    public static function tableName()
     {
         return 'Tomo';
     }
@@ -24,10 +26,10 @@ class TomoSearch extends Tomo
     {
         return [
 			[['IdLibro','AnnoLibro','MeseLibro','NumeroVolume','IdCollana','TpLibro'], 'integer'],
-			[['TitoloLibro'],'string','max' => 100],
+			[['TitoloLibro','ContenutoSearch','TagSearch'],'string','max' => 100],
 			[['DescLibro'],'string','max' => 1000],
 			[['NumeroRivista'],'string','max' => 10],
-			[[], 'safe'],
+			[['ContenutoSearch','TagSearch'], 'safe'],
         ];
     }	
 	
@@ -49,8 +51,11 @@ class TomoSearch extends Tomo
      */
     public function search($params)
     {
-        $query = Tomo::find();
-
+        if (!empty($params['TomoSearch']['ContenutoSearch']) || !empty($params['TomoSearch']['TagSearch'])) {
+            $query = Tomo::find()->joinWith(['contenuto','contenuto.librotag','librotag.tag']);
+        } else {
+            $query = Tomo::find();
+        }
         // add conditions that should always apply here
 
         $dataProvider = new ActiveDataProvider([
@@ -69,7 +74,26 @@ class TomoSearch extends Tomo
         $query->andFilterWhere([
             'IdLibro'=>$this->IdLibro
         ]);
-
+        $query->andFilterWhere([
+            'IdCollana'=>$this->IdCollana
+        ]);        
+        $query->andFilterWhere([
+            'TpLibro'=>$this->TpLibro
+        ]);
+        $query->andFilterWhere([
+            'NumeroRivista'=>$this->NumeroRivista
+        ]);    
+        if (!empty($params['TomoSearch']['ContenutoSearch'])) {
+            $query->andFilterWhere([
+                'like','contenuto.DescContenuto',$params['TomoSearch']['ContenutoSearch']
+            ]);                
+        }
+        if (!empty($params['TomoSearch']['TagSearch'])) {
+            $query->andFilterWhere([
+                'like','tag.NomeTag',$params['TomoSearch']['TagSearch']
+            ]);                
+        }        
+        $query->orderBy("numerorivista");
         /*$query->andFilterWhere(['like', 'DescObiettivo', $this->DescObiettivo])
             ->andFilterWhere(['like', 'NotaObiettivo', $this->NotaObiettivo])
             ->andFilterWhere(['like', 'utente', $this->utente]);

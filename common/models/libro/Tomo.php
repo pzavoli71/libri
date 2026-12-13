@@ -101,7 +101,7 @@ class Tomo extends \common\models\BaseModel
      */
     public function getLibrotag()
     {
-        return $this->hasMany(\common\models\libro\LibroTag::class,  ['IdLibro' => 'IdLibro']);
+        return $this->hasMany(\common\models\libro\LibroTag::class,  ['IdLibro' => 'IdLibro'])->orderBy('librotag.IdTag');
     }    
 
     /**

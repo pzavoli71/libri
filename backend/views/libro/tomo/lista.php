@@ -281,9 +281,12 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
 				<td><span class="headcol">Numero Volume:</span><?= $riga->NumeroVolume ?></td>
 				<td><span class="headcol">Tipo:</span><?=$riga->tipolibro->DsTipoLibro ?></td>
                                 <td>
-                                <?php foreach ($riga->librotag as $value) {
-                                    if ($value->tag->TpTag === 1 )
-                                        echo($value->tag->NomeTag . ', ');                                    
+                                <?php $precval = 0;
+                                    foreach ($riga->librotag as $value) {
+                                    if ($value->tag->TpTag === 1 && $precval != $value->tag->IdTag) {
+                                        echo($value->tag->NomeTag . ', ');                           
+                                        $precval = $value->tag->IdTag;
+                                    }
                                 }?>                                    
                                     
                                 </td>
@@ -414,7 +417,8 @@ function IntestaTabellaContenuto() { ?>
      <th data-nomecol="Pagina" >Pagina</th>
 
      <th data-nomecol="NotaContenuto" >NotaContenuto</th>
-
+     
+     <th>Tags</th>
 </tr>
 <?php } ?>	
 
@@ -439,7 +443,16 @@ function RecordContenuto($rigarel, $pos) { ?>
 		<td><span class="headcol">Pagina:</span><?=$rigarel->Pagina?></td>
 
 		<td><span class="headcol">NotaContenuto:</span><?=$rigarel->NotaContenuto?></td>
-
+                
+                <td>
+                               <?php $precval = 0;
+                                    foreach ($rigarel->librotag as $value) {
+                                    if ($value->tag->TpTag === 1 && $precval != $value->tag->IdTag) {
+                                        echo($value->tag->NomeTag . ', ');                           
+                                        $precval = $value->tag->IdTag;
+                                    }
+                                }?>                   
+                </td>
 		<!--td class="tdbottoni"-->
 			<!--?= showToggleInrelations($rigarel,$pos,true) ?-->	
 		
