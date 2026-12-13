@@ -71,6 +71,7 @@ $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
     ]);
     $menuItems = [
         ['label' => 'Home', 'url' => ['/site/index'],'forall'=>'true'],
+       ['label' => 'Libri', 'url' => ['/libro/tomo/lista'],'forall'=>'true'],        
         ['label' => 'About', 'url' => ['/site/about'],'forall'=>'true'],
         ['label' => 'Contact', 'url' => ['/site/contact'],'forall'=>'true'],
     ];

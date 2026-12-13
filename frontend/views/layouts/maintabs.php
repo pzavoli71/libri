@@ -80,16 +80,14 @@ $this->registerMetaTag(['name' => 'theme-color', 'content' => '#ffffff']);
     ]);
     $menuItems = [
         ['label' => 'Home', 'url' => ['site/home']],
-        ['label' => 'Mappa', 'url' => ['mappe/mappe']],
-        ['label' => 'Obiettivi', 'url' => ['busy/obiettivo/index']],
-        ['label' => 'Quiz', 'url' => ['busy/obiettivo/index'], 'nolink'=>'true', 'items' => [
-            ['label' => 'Lista Quiz', 'url' => ['patente/quiz/index']]            
-        ]],        
+        ['label' => 'Home', 'url' => ['site/home']],
+        ['label' => 'Libri', 'url' => ['libro/tomo']],
+        //['label' => 'Quiz', 'url' => ['busy/obiettivo/index'], 'nolink'=>'true', 'items' => [
+        //    ['label' => 'Lista Quiz', 'url' => ['patente/quiz/index']]            
+        //]],        
         ['label' => 'About', 'url' => ['site/about']],
         ['label' => 'Contact', 'url' => ['site/contact']],
         ['label' => 'Tabelle',  'items' => [
-            ['label' => 'Lista Occupazioni', 'url' => ['busy/tipooccupazione/index']],
-            ['label' => 'Lista Argomenti', 'url' => ['busy/argomento/lista']],
             ['label' => 'Lista Tipo permessi', 'url' => ['busy/tipopermesso/lista']],
             ['label' => 'Lista gruppi di utenti', 'url' => ['abilitazione/zgruppo/lista']],            		
             ['label' => 'Lista transazioni', 'url' => ['abilitazione/ztrans/lista']]

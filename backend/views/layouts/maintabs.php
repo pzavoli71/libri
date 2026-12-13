@@ -78,6 +78,7 @@ $this->registerMetaTag(['name' => 'theme-color', 'content' => '#ffffff']);
         'brandUrl' => Yii::$app->homeUrl,
         'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark']
     ]);
+    $menuItems[] = ['label' => 'Libri', 'url' => ['/libro/tomo/lista'],'forall'=>'true'];
     if (Yii::$app->user->isGuest) {
         $menuItems[] = ['label' => 'Signup', 'url' => ['/site/signup'],'forall'=>'true'];
     } else {

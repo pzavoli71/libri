@@ -1,0 +1,169 @@
+<?php
+namespace common\models\libro;
+
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+use common\models\libro\Tomo;
+
+use yii\helpers\Html;
+use yii\widgets\DetailView;
+
+/**
+ * This is the model class for searching Tomo.
+ */
+
+class TomoSearch extends Tomo
+{
+	
+	public static function tableName()
+    {
+        return 'Tomo';
+    }
+	
+    public function rules()
+    {
+        return [
+			[['IdLibro','AnnoLibro','MeseLibro','NumeroVolume','IdCollana','TpLibro'], 'integer'],
+			[['TitoloLibro'],'string','max' => 100],
+			[['DescLibro'],'string','max' => 1000],
+			[['NumeroRivista'],'string','max' => 10],
+			[[], 'safe'],
+        ];
+    }	
+	
+    /**
+     * {@inheritdoc}
+     */
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
+    }
+	
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = Tomo::find();
+
+        // add conditions that should always apply here
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+        ]);
+
+        $this->load($params);
+
+        if (!$this->validate()) {
+            // uncomment the following line if you do not want to return any records when validation fails
+            // $query->where('0=1');
+            return $dataProvider;
+        }
+
+        // grid filtering conditions
+        $query->andFilterWhere([
+            'IdLibro'=>$this->IdLibro
+        ]);
+
+        /*$query->andFilterWhere(['like', 'DescObiettivo', $this->DescObiettivo])
+            ->andFilterWhere(['like', 'NotaObiettivo', $this->NotaObiettivo])
+            ->andFilterWhere(['like', 'utente', $this->utente]);
+            */
+        return $dataProvider;
+    }	
+
+
+    /**
+     * Gets query for [[Contenuto]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function searchContenuto($params, $id)
+    {
+		$query = Tomo::find()->with('contenuto')->where('IdLibro=' . $id); // domandaquiz.domanda
+		// add conditions that should always apply here
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => 30,
+            ]            
+        ]);
+        $this->load($params);
+
+        //if (!$this->validate()) {
+            // uncomment the following line if you do not want to return any records when validation fails
+            // $query->where('0=1');
+         //   return $dataProvider;
+        //}
+
+        /*if ( !empty($this->DtFineRicerca)) {
+            $query->andWhere(['<=','DtCreazioneTest',$this->DtFineRicerca]);
+        }*/
+
+        // grid filtering conditions
+        /*$query->andFilterWhere([
+            'IdQuiz' => $id, //$params->expandRowKey, //$this->expandRowInd, //IdQuiz,
+        ]);	*/	
+        /*$query->andFilterWhere(['like', 'DescObiettivo', $this->DescObiettivo])
+            ->andFilterWhere(['like', 'NotaObiettivo', $this->NotaObiettivo])
+            ->andFilterWhere(['like', 'utente', $this->utente]);
+		*/
+		return $dataProvider;
+    }    
+
+    /**
+     * Gets query for [[LibroTag]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function searchLibrotag($params, $id)
+    {
+		$query = Tomo::find()->with('librotag')->where('IdLibro=' . $id); // domandaquiz.domanda
+		// add conditions that should always apply here
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => 30,
+            ]            
+        ]);
+        $this->load($params);
+
+        //if (!$this->validate()) {
+            // uncomment the following line if you do not want to return any records when validation fails
+            // $query->where('0=1');
+         //   return $dataProvider;
+        //}
+
+        /*if ( !empty($this->DtFineRicerca)) {
+            $query->andWhere(['<=','DtCreazioneTest',$this->DtFineRicerca]);
+        }*/
+
+        // grid filtering conditions
+        /*$query->andFilterWhere([
+            'IdQuiz' => $id, //$params->expandRowKey, //$this->expandRowInd, //IdQuiz,
+        ]);	*/	
+        /*$query->andFilterWhere(['like', 'DescObiettivo', $this->DescObiettivo])
+            ->andFilterWhere(['like', 'NotaObiettivo', $this->NotaObiettivo])
+            ->andFilterWhere(['like', 'utente', $this->utente]);
+		*/
+		return $dataProvider;
+    }    
+
+    /**
+     * Gets query for [[Collana]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCollana()
+    {
+        return $this->hasOne(\common\models\libro\Collana::class,  ['IdCollana' => 'IdCollana']);
+    }    
+
+
+}
+

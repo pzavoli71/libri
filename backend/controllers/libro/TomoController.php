@@ -62,7 +62,7 @@ class TomoController extends BaseController
 	{
 		$searchModel = new TomoSearch();
 		$dataProvider = $searchModel->search($this->request->queryParams);
-
+                $this->actionCombo();
 		return $this->render('lista', [
 			'searchModel' => $searchModel,
 			'dataProvider' => $dataProvider,
