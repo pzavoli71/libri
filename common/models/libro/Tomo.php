@@ -91,8 +91,9 @@ class Tomo extends \common\models\BaseModel
      */
     public function getContenuto()
     {
-        return $this->hasMany(\common\models\libro\Contenuto::class,  ['IdLibro' => 'IdLibro']);
-    }    
+        return $this->hasMany(\common\models\libro\Contenuto::class,  ['IdLibro' => 'IdLibro'])
+            ->orderBy(['Pagina' => SORT_ASC]);
+    }
 
     /**
      * Gets query for [[LibroTag]].

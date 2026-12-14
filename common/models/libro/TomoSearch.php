@@ -51,11 +51,12 @@ class TomoSearch extends Tomo
      */
     public function search($params)
     {
-        if (!empty($params['TomoSearch']['ContenutoSearch']) || !empty($params['TomoSearch']['TagSearch'])) {
-            $query = Tomo::find()->joinWith(['contenuto','contenuto.librotag','librotag.tag']);
-        } else {
-            $query = Tomo::find();
-        }
+        // NB: niente join su relazioni uno-a-molti qui. La ricerca su contenuto/tag
+        // viene fatta con sottoquery sugli IdLibro (vedi sotto): cosi' la query
+        // paginata resta una riga per rivista, senza moltiplicazione delle righe,
+        // senza bisogno di GROUP BY e senza l'ORDER BY ereditato dalle relazioni
+        // (es. librotag->orderBy('librotag.IdTag')) che rompeva only_full_group_by.
+        $query = Tomo::find();
         // add conditions that should always apply here
 
         $dataProvider = new ActiveDataProvider([
@@ -84,20 +85,26 @@ class TomoSearch extends Tomo
             'NumeroRivista'=>$this->NumeroRivista
         ]);    
         if (!empty($params['TomoSearch']['ContenutoSearch'])) {
-            $query->andWhere(
-                ['or', ['like','contenuto.DescContenuto',$params['TomoSearch']['ContenutoSearch']], 
-                        ['like','contenuto.NotaContenuto',$params['TomoSearch']['ContenutoSearch']]]                    
-            );
-            /*$query->andFilterWhere([
-                'like','contenuto.DescContenuto',$params['TomoSearch']['ContenutoSearch']
-            ]);      */          
+            // Riviste che hanno ALMENO un contenuto che soddisfa la ricerca
+            $subContenuto = (new \yii\db\Query())
+                ->select('contenuto.IdLibro')
+                ->from('contenuto')
+                ->where(['or',
+                    ['like','contenuto.DescContenuto',$params['TomoSearch']['ContenutoSearch']],
+                    ['like','contenuto.NotaContenuto',$params['TomoSearch']['ContenutoSearch']],
+                ]);
+            $query->andWhere(['tomo.IdLibro' => $subContenuto]);
         }
         if (!empty($params['TomoSearch']['TagSearch'])) {
-            $query->andFilterWhere([
-                'like','tag.NomeTag',$params['TomoSearch']['TagSearch']
-            ]);                
-        }        
-        $query->orderBy("numerorivista");
+            // Riviste che hanno ALMENO un tag che soddisfa la ricerca
+            $subTag = (new \yii\db\Query())
+                ->select('librotag.IdLibro')
+                ->from('librotag')
+                ->innerJoin('tag', 'tag.IdTag = librotag.IdTag')
+                ->where(['like','tag.NomeTag',$params['TomoSearch']['TagSearch']]);
+            $query->andWhere(['tomo.IdLibro' => $subTag]);
+        }
+        $query->orderBy(['numerorivista' => SORT_ASC, 'tomo.IdLibro' => SORT_ASC]);
         /*$query->andFilterWhere(['like', 'DescObiettivo', $this->DescObiettivo])
             ->andFilterWhere(['like', 'NotaObiettivo', $this->NotaObiettivo])
             ->andFilterWhere(['like', 'utente', $this->utente]);
@@ -113,8 +120,9 @@ class TomoSearch extends Tomo
      */
     public function searchContenuto($params, $id)
     {
-		$query = Tomo::find()->with('contenuto')->where('IdLibro=' . $id); // domandaquiz.domanda
-		// add conditions that should always apply here
+        $query = Tomo::find()->joinWith('contenuto')->where('tomo.IdLibro=' . $id); // domandaquiz.domanda
+        // add conditions that should always apply here
+        $query->orderBy(['Pagina' => SORT_ASC]);                
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -122,7 +130,7 @@ class TomoSearch extends Tomo
             ]            
         ]);
         $this->load($params);
-
+        
         //if (!$this->validate()) {
             // uncomment the following line if you do not want to return any records when validation fails
             // $query->where('0=1');

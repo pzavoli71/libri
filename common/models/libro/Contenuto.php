@@ -37,8 +37,7 @@ class Contenuto extends \common\models\BaseModel
     public function rules()
     {
         return [
-			[['IdContenuto','Pagina','IdLibro'], 'filter'],
-			['filter' => fn($v) => is_string($v) ? str_replace('.', '', $v) : $v],
+			[['IdContenuto','Pagina','IdLibro'], 'filter','filter' => fn($v) => is_string($v) ? str_replace('.', '', $v) : $v],
 			[[], 'boolean','trueValue'=>'-1'],
 			[['TitoloContenuto'],'string','max' => 200],
 			[['DescContenuto'],'string','max' => 1000],
@@ -82,7 +81,15 @@ class Contenuto extends \common\models\BaseModel
         return $this->hasMany(\common\models\libro\LibroTag::class,  ['IdContenuto' => 'IdContenuto']);
     }    
 
-
+    /**
+     * Gets query for [[LibroTag]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTomo()
+    {
+        return $this->hasOne(\common\models\libro\Tomo::class,  ['IdLibro' => 'IdLibro']);
+    }   
 
     public function afterSave($insert, $changedAttributes) {
         parent::afterSave($insert, $changedAttributes);
