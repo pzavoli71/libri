@@ -37,7 +37,7 @@ class Tomo extends \common\models\BaseModel
 	
 	public static function tableName()
     {
-        return 'Tomo';
+        return 'tomo';
     }
 	
     public function rules()

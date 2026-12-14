@@ -35,7 +35,7 @@ use Yii;
  */
 class TomoController extends BaseController
 {
-	public $layout = "mainform";
+	public $layout = "main";
 	/**
 	* @inheritDoc
 	*/

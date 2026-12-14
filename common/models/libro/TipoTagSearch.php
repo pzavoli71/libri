@@ -17,7 +17,7 @@ class TipoTagSearch extends TipoTag
 	
 	public static function tableName()
     {
-        return 'TipoTag';
+        return 'tipotag';
     }
 	
     public function rules()

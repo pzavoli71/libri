@@ -25,7 +25,7 @@ class TipoTag extends \common\models\BaseModel
 	
 	public static function tableName()
     {
-        return 'TipoTag';
+        return 'tipotag';
     }
 	
     public function rules()

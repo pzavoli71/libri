@@ -17,7 +17,7 @@ class TipoArgomentoSearch extends TipoArgomento
 	
 	public static function tableName()
     {
-        return 'TipoArgomento';
+        return 'tipoargomento';
     }
 	
     public function rules()

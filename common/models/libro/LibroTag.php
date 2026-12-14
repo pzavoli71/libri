@@ -27,7 +27,7 @@ class LibroTag extends \common\models\BaseModel
 	
 	public static function tableName()
     {
-        return 'LibroTag';
+        return 'librotag';
     }
 	
     public function rules()

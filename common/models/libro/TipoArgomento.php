@@ -23,7 +23,7 @@ class TipoArgomento extends \common\models\BaseModel
 	
 	public static function tableName()
     {
-        return 'TipoArgomento';
+        return 'tipoargomento';
     }
 	
     public function rules()

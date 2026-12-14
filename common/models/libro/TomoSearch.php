@@ -19,7 +19,7 @@ class TomoSearch extends Tomo
     
     public static function tableName()
     {
-        return 'Tomo';
+        return 'tomo';
     }
 	
     public function rules()
@@ -84,9 +84,13 @@ class TomoSearch extends Tomo
             'NumeroRivista'=>$this->NumeroRivista
         ]);    
         if (!empty($params['TomoSearch']['ContenutoSearch'])) {
-            $query->andFilterWhere([
+            $query->andWhere(
+                ['or', ['like','contenuto.DescContenuto',$params['TomoSearch']['ContenutoSearch']], 
+                        ['like','contenuto.NotaContenuto',$params['TomoSearch']['ContenutoSearch']]]                    
+            );
+            /*$query->andFilterWhere([
                 'like','contenuto.DescContenuto',$params['TomoSearch']['ContenutoSearch']
-            ]);                
+            ]);      */          
         }
         if (!empty($params['TomoSearch']['TagSearch'])) {
             $query->andFilterWhere([

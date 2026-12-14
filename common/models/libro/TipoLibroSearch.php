@@ -17,7 +17,7 @@ class TipoLibroSearch extends TipoLibro
 	
 	public static function tableName()
     {
-        return 'TipoLibro';
+        return 'tipolibro';
     }
 	
     public function rules()

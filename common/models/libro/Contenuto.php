@@ -31,7 +31,7 @@ class Contenuto extends \common\models\BaseModel
 	
 	public static function tableName()
     {
-        return 'Contenuto';
+        return 'contenuto';
     }
 	
     public function rules()

@@ -27,7 +27,7 @@ class Tag extends \common\models\BaseModel
 	
 	public static function tableName()
     {
-        return 'Tag';
+        return 'tag';
     }
 	
     public function rules()

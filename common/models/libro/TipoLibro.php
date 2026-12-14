@@ -23,7 +23,7 @@ class TipoLibro extends \common\models\BaseModel
 	
 	public static function tableName()
     {
-        return 'TipoLibro';
+        return 'tipolibro';
     }
 	
     public function rules()

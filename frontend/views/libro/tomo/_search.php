@@ -26,12 +26,10 @@ use kartik\datecontrol\DateControl;
         'method' => 'get',		
 	]); ?>
 	
-	
-	<?= $form->field($model,'IdLibro')->hiddenInput() ?>	
 		
-		<?= $form->field($model,'TitoloLibro')->textInput() ?>
-		
-		<?= $form->field($model,'DescLibro')->textInput() ?>
+        <?= $form->field($model,'TitoloLibro')->textInput() ?>
+
+        <?= $form->field($model,'DescLibro')->textInput() ?>
 		
 	<?= $form->field($model,'AnnoLibro')->widget(\yii\widgets\MaskedInput::className(),
 			\frontend\controllers\BaseController::$MASK_INTEGER_PARAMS_WIDGET,
@@ -41,8 +39,10 @@ use kartik\datecontrol\DateControl;
 			\frontend\controllers\BaseController::$MASK_INTEGER_PARAMS_WIDGET,
 	); ?>
 		
-		<?= $form->field($model,'NumeroRivista')->textInput() ?>
-		
+        <?= $form->field($model,'NumeroRivista')->textInput() ?>
+        <?= $form->field($model,'ContenutoSearch')->textInput() ?>	
+        <?= $form->field($model,'TagSearch')->textInput() ?>	
+        
 	<?= $form->field($model,'NumeroVolume')->widget(\yii\widgets\MaskedInput::className(),
 			\frontend\controllers\BaseController::$MASK_INTEGER_PARAMS_WIDGET,
 	); ?>

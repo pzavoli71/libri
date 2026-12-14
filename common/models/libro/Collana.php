@@ -25,7 +25,7 @@ class Collana extends \common\models\BaseModel
 	
 	public static function tableName()
     {
-        return 'Collana';
+        return 'collana';
     }
 	
     public function rules()
