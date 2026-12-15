@@ -60,6 +60,7 @@ class TomoController extends BaseController
 	*/
 	public function actionLista()
 	{
+            $this->layout = "main";
 		$searchModel = new TomoSearch();
 		$dataProvider = $searchModel->search($this->request->queryParams);
                 $this->actionCombo();
