@@ -60,6 +60,7 @@ class TomoController extends BaseController
 	*/
 	public function actionLista()
 	{
+            $this->layout = "main";
 		$searchModel = new TomoSearch();
 		$dataProvider = $searchModel->search($this->request->queryParams);
                 $this->actionCombo();
@@ -214,7 +215,7 @@ class TomoController extends BaseController
 	public function actionReloadrelazione($nomepdc, $nomerelaz, $IdLibro, $DaSingle = false)
 	{
 		$searchModel = new tomoSearch();
-if ($nomerelaz == "Tomo_Contenuto" ) 
+                if ($nomerelaz == "Tomo_Contenuto" ) 
 				$dataProvider = $searchModel->searchContenuto($this->request->queryParams, $IdLibro);
 		else if ($nomerelaz == "Tomo_LibroTag" ) 
 				$dataProvider = $searchModel->searchLibrotag($this->request->queryParams, $IdLibro);

@@ -31,7 +31,7 @@ class Profilo extends \common\models\BaseModel
 	
 	public static function tableName()
     {
-        return 'Profilo';
+        return 'profilo';
     }
 	
     public function rules()
