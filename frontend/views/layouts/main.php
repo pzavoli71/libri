@@ -45,7 +45,7 @@ $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
       '@web/js/app.js',
       ['depends' => [\yii\web\JqueryAsset::class, \yii\jui\JuiAsset::class]]
   );?>  
-  <?php if (!Yii::$app->request->cookies->has("userconsent")) {
+  <!--?php if (!Yii::$app->request->cookies->has("userconsent")) {
       //Fix for closing icon (x) not showing up in dialog
       $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
                       var bootstrapButton = $.fn.button.noConflict(); 
@@ -53,7 +53,7 @@ $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
                   }",
                   \yii\web\View::POS_READY
       );    
-  } ?>  
+  } ?-->  
   
 <?php $this->head() ?>
 </head>
@@ -76,7 +76,8 @@ $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
         ['label' => 'Contact', 'url' => ['/site/contact'],'forall'=>'true'],
     ];
     if (Yii::$app->user->isGuest) {
-        $menuItems[] = ['label' => 'Signup', 'url' => ['/site/signup'],'forall'=>'true'];
+        $menuItems[] = ['label' => 'Admin', 'url' => '/admin/www','forall'=>'true'];
+        $menuItems[] = ['label' => 'Signup', 'url' => ['/site/signup'],'forall'=>'true'];        
     } else {
         $menuItems[] = ['label' => 'Tipi libro', 'url' => ['/libro/tipolibro/lista','IdProfilo' => Yii::$app->user->identity->profilo->IdProfilo]];        
         $menuItems[] = ['label' => 'Tipi Argomento', 'url' => ['/libro/tipoargomento/lista','IdProfilo' => Yii::$app->user->identity->profilo->IdProfilo]];        

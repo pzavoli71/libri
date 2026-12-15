@@ -35,7 +35,7 @@ use Yii;
  */
 class TipolibroController extends BaseController
 {
-	public $layout = "main";
+	public $layout = "mainform";
 	/**
 	* @inheritDoc
 	*/
@@ -60,6 +60,7 @@ class TipolibroController extends BaseController
 	*/
 	public function actionLista()
 	{
+                $this->layout = "main";
 		$searchModel = new TipoLibroSearch();
 		$dataProvider = $searchModel->search($this->request->queryParams);
 

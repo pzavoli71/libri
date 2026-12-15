@@ -428,7 +428,11 @@ function RecordContenuto($rigarel, $pos) { ?>
 
 		<td><span class="headcol">DescContenuto:</span><?=$rigarel->DescContenuto?></td>
 
-		<td><span class="headcol">Pagina:</span><?=$rigarel->Pagina?></td>
+		<td><span class="headcol">Pagina:</span>
+                    <?php if (!empty($rigarel->Pagina)) {?>                    
+                        <a target="_blank" href="https://win.adrirobot.it/nuova_elettronica/pdf/nuova-elettronica-<?=sprintf("%03d",$rigarel->tomo->NumeroRivista)?>.pdf#page=<?=$rigarel->Pagina+2?>"><?=$rigarel->Pagina?></a>
+                    <?php }?>                    
+                </td>
 
 		<td><span class="headcol">NotaContenuto:</span><?=$rigarel->NotaContenuto?></td>
 
