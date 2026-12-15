@@ -44,15 +44,6 @@ $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
     ['depends' => [\yii\web\JqueryAsset::class, \yii\jui\JuiAsset::class]]
 );?>
 
-  <?php if (!Yii::$app->request->cookies->has("userconsent")) {
-      //Fix for closing icon (x) not showing up in dialog
-      $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
-                      var bootstrapButton = $.fn.button.noConflict(); 
-                      $.fn.bootstrapBtn = bootstrapButton;
-                  }",
-                  \yii\web\View::POS_READY
-      );    
-  } ?> 
     <?php $this->head() ?>
 </head>
 <body class="d-flex flex-column h-100">
