@@ -60,6 +60,12 @@ $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
 </script>
 <?php }?>
 
+<!--?php $this->registerJs(
+"AppGlob.registraFunzioniPerListe(apriMenu, apriRigaRelazioni);AppGlob.inizializzaLista();	",
+View::POS_READY,
+'resize-page-script'
+);?-->
+	
 <?php function creaLista($thisobj, $dataProvider, $searchModel, $combo, $parametri) {?>
 
 <script type="text/javascript">
@@ -439,10 +445,10 @@ function RecordContenuto($rigarel, $pos) { ?>
 		<td><span class="headcol">DescContenuto:</span><?=$rigarel->DescContenuto?></td>
 
 		<td><span class="headcol">Pagina:</span>
-                    <?php if (!empty($rigarel->Pagina)) {?>                    
-                        <a target="_blank" href="https://win.adrirobot.it/nuova_elettronica/pdf/nuova-elettronica-<?=sprintf("%03d",$rigarel->tomo->NumeroRivista)?>.pdf#page=<?=$rigarel->Pagina+2?>"><?=$rigarel->Pagina?></a>
-                    <?php }?>                                    
-                </td>
+            <?php if (!empty($rigarel->Pagina)) {?>                    
+                <a target="_blank" href="https://win.adrirobot.it/nuova_elettronica/pdf/nuova-elettronica-<?=sprintf("%03d",$rigarel->tomo->NumeroRivista)?>.pdf#page=<?=$rigarel->Pagina+2?>"><?=$rigarel->Pagina?></a>
+            <?php }?>                    
+		</td>
 
 		<td><span class="headcol">NotaContenuto:</span><?=$rigarel->NotaContenuto?></td>
                 
@@ -500,5 +506,4 @@ function RecordLibroTag($rigarel, $pos) { ?>
 		</tr >
 
 	<!-- RelazioniLibroTag($rigarel,$pos)-->
-<?php } ?>	
-
+<?php } ?>
