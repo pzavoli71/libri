@@ -251,8 +251,7 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
 		$models = $dataProvider->getModels();?>
 		<table class="tabLista kv-grid-table table table-bordered table-striped kv-table-wrap"> 
 		<tr >
-			<th style="min-width:180px"></th>
-			<th data-nomecol='IdLibro'>Id Libro</th>
+			<th ></th>
 			<th data-nomecol='TitoloLibro'>Titolo</th>
 			<th data-nomecol='DescLibro'>Descrizione</th>
 			<th data-nomecol='MeseLibro'>Mese</th>
@@ -274,7 +273,6 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
 				<td class="tdbottonifrontali"><?= showToggleInrelations($riga,$pos,true) ?>
 					<?php echo common\controllers\BaseController::linkwin('Edit|fa-edit', 'libro/tomo/view', ['IdLibro'=>$riga->IdLibro], 'Apri per modifica','document.location.reload(false)',['windowtitle'=>'Inserisci i parametri','windowwidth'=>'700']); ?>
 				</td>   
-				<td><span class="headcol">Id:</span><?= $riga->IdLibro ?></td>
 				<td><span class="headcol">Titolo:</span><?= $riga->TitoloLibro ?></td>
 				<td><span class="headcol">Descrizione:</span><?= $riga->DescLibro ?></td>
 				<td><span class="headcol">Mese:</span><?= $riga->MeseLibro ?>/<?= $riga->AnnoLibro ?></td>
@@ -394,9 +392,7 @@ function RelazioneTomo_LibroTag($riga, $rigapos, $loadable = false) { ?>
 <?php 
 function IntestaTabellaContenuto() { ?>
 <tr>
-<th style="min-width:180px"></th>
-
-     <th data-nomecol="IdContenuto" >Id. Contenuto</th>
+<th ></th>
 
      <th data-nomecol="TitoloContenuto" >Titolo</th>
 
@@ -422,11 +418,9 @@ function RecordContenuto($rigarel, $pos) { ?>
 			<?php echo common\controllers\BaseController::linkwin('Edit|fa-edit', 'libro/contenuto/view', ['IdContenuto'=>$rigarel->IdContenuto], 'Apri per modifica','caricaRelazione(this.atag)',['windowtitle'=>'Inserisci i parametri','windowwidth'=>'700']); ?>
 		</td>
 
-		<td><span class="headcol">IdContenuto:</span><?=$rigarel->IdContenuto?></td>
+		<td><span class="headcol">Titolo Contenuto:</span><?=$rigarel->TitoloContenuto?></td>
 
-		<td><span class="headcol">TitoloContenuto:</span><?=$rigarel->TitoloContenuto?></td>
-
-		<td><span class="headcol">DescContenuto:</span><?=$rigarel->DescContenuto?></td>
+		<td><span class="headcol">Descrizione Contenuto:</span><?=$rigarel->DescContenuto?></td>
 
 		<td><span class="headcol">Pagina:</span>
                     <?php if (!empty($rigarel->Pagina)) {?>                    
@@ -434,7 +428,7 @@ function RecordContenuto($rigarel, $pos) { ?>
                     <?php }?>                    
                 </td>
 
-		<td><span class="headcol">NotaContenuto:</span><?=$rigarel->NotaContenuto?></td>
+		<td><span class="headcol">Nota:</span><?=$rigarel->NotaContenuto?></td>
 
                 <td>
                                <?php $precval = 0;

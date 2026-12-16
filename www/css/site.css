@@ -296,7 +296,7 @@ td.relazione.closed {
         vertical-align: middle;
     }    
     .tabLista:not([class*=nomobile]) .tdbottonifrontali .togglerelazione {
-        display: none;
+        font-size:2em;
     }    
     
     .tdRelazione.open > .divRelazione{

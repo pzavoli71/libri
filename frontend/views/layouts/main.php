@@ -77,7 +77,7 @@ $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
     ];
     if (Yii::$app->user->isGuest) {
         $menuItems[] = ['label' => 'Admin', 'url' => '/admin/www','forall'=>'true'];
-        $menuItems[] = ['label' => 'Signup', 'url' => ['/site/signup'],'forall'=>'true'];        
+        //$menuItems[] = ['label' => 'Signup', 'url' => ['/site/signup'],'forall'=>'true'];        
     } else {
         $menuItems[] = ['label' => 'Tipi libro', 'url' => ['/libro/tipolibro/lista','IdProfilo' => Yii::$app->user->identity->profilo->IdProfilo]];        
         $menuItems[] = ['label' => 'Tipi Argomento', 'url' => ['/libro/tipoargomento/lista','IdProfilo' => Yii::$app->user->identity->profilo->IdProfilo]];        
@@ -95,7 +95,7 @@ $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
         'items' => $menuItems,
     ]);
     if (Yii::$app->user->isGuest) {
-        echo Html::tag('div',Html::a('Login',['/site/login'],['class' => ['btn btn-link login text-decoration-none']]),['class' => ['d-flex']]);
+        //echo Html::tag('div',Html::a('Login',['/site/login'],['class' => ['btn btn-link login text-decoration-none']]),['class' => ['d-flex']]);
     } else {
         echo Html::beginForm(['/site/logout'], 'post', ['class' => 'd-flex'])
             . Html::submitButton(

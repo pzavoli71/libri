@@ -27,7 +27,7 @@ use kartik\datecontrol\DateControl;
 	]); ?>
 	
 		
-        <?= $form->field($model,'TitoloLibro')->textInput() ?>
+        <!--?= $form->field($model,'TitoloLibro')->textInput() ?-->
 
         <?= $form->field($model,'DescLibro')->textInput() ?>
 		
@@ -50,7 +50,7 @@ use kartik\datecontrol\DateControl;
 	<?= $form->field($model,'IdCollana')->dropDownList(
 			$combo['Collana'],           // Flat array ('id'=>'label')
 			[
-				'prompt' => Yii::t('app','scegli argomento')
+				'prompt' => Yii::t('app','Scegli la collana')
 				//, Questo comando serve a caricare dinamicamente un secondo combo a partire dai valori del primo
 				//'onchange'=>'
 				//	href = "' . Yii::$app->urlManager->createUrl(["busy/obiettivo/reloadcombo","nomecombo"=>"TpOccup"]) . '";' .
@@ -60,23 +60,16 @@ use kartik\datecontrol\DateControl;
 				//	'$( "select#obiettivo-tpoccup" ).html( data ).focus()' .
 				//	'})'*/
 			]                
-	); ?>
+	)->label('Collana'); ?>
 	
 
-	<?= $form->field($model,'TpLibro')->dropDownList(
+	<!--?= $form->field($model,'TpLibro')->dropDownList(
 			$combo['TipoLibro'],           // Flat array ('id'=>'label')
 			[
 				'prompt' => Yii::t('app','scegli argomento')
-				//, Questo comando serve a caricare dinamicamente un secondo combo a partire dai valori del primo
-				//'onchange'=>'
-				//	href = "' . Yii::$app->urlManager->createUrl(["busy/obiettivo/reloadcombo","nomecombo"=>"TpOccup"]) . '";' .
-				//	'href += "&params={\"IdArg\":\"" + $(this).val() + "\"}";' .
-				//	'href += "&currcombovalue=" + $( "select#obiettivo-tpoccup" ).val();' .
-				//	'$.get(href, function(data) {' .
-				//	'$( "select#obiettivo-tpoccup" ).html( data ).focus()' .
-				//	'})'*/
+
 			]                
-	); ?>
+	)->label('Tipo libro'); ?-->
 	
 
 	

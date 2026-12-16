@@ -1,0 +1,187 @@
+/* =========================================================================
+   abbellimento.css  —  restyling opzionale e REVERSIBILE delle maschere
+   -------------------------------------------------------------------------
+   Per DISATTIVARE tutto e tornare all'aspetto originale:
+   commenta (o togli) la riga   'css/abbellimento.css'   in
+   backend/assets/AppAsset.php  —  nessuna view va toccata.
+
+   Caricato DOPO site.css, quindi queste regole hanno la precedenza.
+   Tutto è racchiuso nelle variabili qui sotto: cambia i colori una volta
+   sola e si propaga ovunque.
+   ========================================================================= */
+
+:root {
+    --ab-accent:        #4f46e5;   /* indaco principale            */
+    --ab-accent-2:      #6366f1;   /* indaco chiaro (gradiente)    */
+    --ab-accent-soft:   #eef2ff;   /* tinta tenue per hover/zebra  */
+    --ab-head-1:        #2b2f45;   /* testata tabella (scuro)      */
+    --ab-head-2:        #3b3f63;   /* testata tabella (gradiente)  */
+    --ab-ink:           #334155;   /* testo principale             */
+    --ab-line:          #e6e8f0;   /* bordi tenui                  */
+    --ab-radius:        10px;
+    --ab-shadow:        0 1px 2px rgba(15,23,42,.06),
+                        0 6px 20px rgba(15,23,42,.08);
+}
+
+/* ---------- Titolo pagina -------------------------------------------- */
+.quiz-index > h4 {
+    font-weight: 700;
+    color: var(--ab-head-1);
+    letter-spacing: .2px;
+    padding: 2px 0 10px 14px;
+    position: relative;
+    margin-bottom: 14px;
+}
+.quiz-index > h4::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 4px; bottom: 8px;
+    width: 5px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--ab-accent), var(--ab-accent-2));
+}
+
+/* ---------- Tabella lista -------------------------------------------- */
+.tabLista {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 1px solid var(--ab-line) !important;
+    border-radius: var(--ab-radius);
+    overflow: hidden;
+    box-shadow: var(--ab-shadow);
+    background: #fff;
+}
+
+/* Testata */
+.tabLista th {
+    background: linear-gradient(180deg, var(--ab-head-2), var(--ab-head-1)) !important;
+    color: #fff !important;
+    font-weight: 600;
+    font-size: .82rem;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    padding: 10px 8px !important;
+    border: 0 !important;
+    border-bottom: 2px solid var(--ab-accent) !important;
+    white-space: nowrap;
+}
+
+/* Celle */
+.tabLista td {
+    color: var(--ab-ink);
+    border: 0 !important;
+    border-bottom: 1px solid var(--ab-line) !important;
+    vertical-align: middle;
+}
+
+/* Zebra + hover (solo righe dati, non le righe-relazione) */
+.tabLista tr[id^="RigaTomo"].rigaPari    > td,
+.tabLista tr[id^="Riga"].rigaPari        > td { background: #ffffff; }
+.tabLista tr[id^="RigaTomo"].rigaDispari > td,
+.tabLista tr[id^="Riga"].rigaDispari     > td { background: #f8f9fe; }
+
+.tabLista tr[id^="RigaTomo"]:hover > td,
+.tabLista tr[id^="RigaContenuto"]:hover > td,
+.tabLista tr[id^="RigaLibroTag"]:hover > td {
+    background: var(--ab-accent-soft) !important;
+    transition: background .12s ease;
+}
+
+/* Etichetta "headcol" nelle liste già a scheda (.tabListas): accento su bianco */
+.tabListas .headcol {
+    color: var(--ab-accent);
+}
+
+/* In modalità mobile (<=768px) la lista principale diventa a schede e l'etichetta
+   "headcol" è una barra piena sopra il valore. Nell'originale è bianca su grigio;
+   qui la rendo bianca su accento indaco, ben leggibile e coerente con la testata.
+   (NON cambiare solo il colore del testo: su sfondo grigio resterebbe illeggibile.) */
+@media only screen and (max-width: 768px) {
+    .tabLista:not([class*=nomobile]) span.headcol {
+        color: #ffffff !important;
+        background: linear-gradient(90deg, var(--ab-accent), var(--ab-accent-2)) !important;
+        border-radius: 5px;
+        letter-spacing: .2px;
+    }
+}
+
+/* ---------- Pulsanti di riga / icone --------------------------------- */
+.tabLista a .fa,
+.tabLista a .fas,
+.tabLista a .far {
+    color: var(--ab-accent);
+    transition: transform .1s ease, color .1s ease;
+}
+.tabLista a:hover .fa,
+.tabLista a:hover .fas,
+.tabLista a:hover .far {
+    color: var(--ab-accent-2);
+    transform: scale(1.12);
+}
+
+/* ---------- Pannelli relazione --------------------------------------- */
+.divRelazione {
+    border: 1px solid var(--ab-line);
+    border-left: 4px solid var(--ab-accent);
+    border-radius: 8px;
+    background: #fcfcff;
+    box-shadow: 0 1px 2px rgba(15,23,42,.05);
+    padding-bottom: 6px;
+}
+.titolorelaz {
+    background: linear-gradient(90deg, var(--ab-accent-soft), #ffffff) !important;
+    color: var(--ab-head-1) !important;
+    border-bottom: 1px solid var(--ab-line);
+    border-radius: 8px 8px 0 0;
+    padding: 6px 8px !important;
+}
+.titolorelaz .titolo1 {
+    font-weight: 700;
+    color: var(--ab-accent) !important;
+}
+
+/* ---------- Maschera di ricerca -------------------------------------- */
+.quiz-index form,
+.quiz-index .cis-field-container {
+    border-radius: 8px;
+}
+.quiz-index input.form-control,
+.quiz-index select.form-control,
+.quiz-index textarea.form-control,
+.quiz-index .cis-input-text,
+.quiz-index .cis-input-textarea {
+    border: 1px solid var(--ab-line);
+    border-radius: 6px;
+    transition: border-color .12s ease, box-shadow .12s ease;
+}
+.quiz-index input.form-control:focus,
+.quiz-index select.form-control:focus,
+.quiz-index textarea.form-control:focus {
+    border-color: var(--ab-accent) !important;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.15) !important;
+    outline: none;
+}
+
+/* ---------- Paginatore ----------------------------------------------- */
+.pagination { gap: 4px; }
+.pagination .page-link {
+    color: var(--ab-accent);
+    border: 1px solid var(--ab-line);
+    border-radius: 6px !important;
+    padding: 5px 11px;
+    transition: all .12s ease;
+}
+.pagination .page-link:hover {
+    background: var(--ab-accent-soft);
+    border-color: var(--ab-accent);
+}
+.pagination .active .page-link,
+.pagination .page-item.active .page-link {
+    background: linear-gradient(180deg, var(--ab-accent-2), var(--ab-accent)) !important;
+    border-color: var(--ab-accent) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 6px rgba(79,70,229,.35);
+}
+
+/* ---------- Pulsante "Aggiungi" --------------------------------------- */
+.quiz-index p a[onclick] .fa-plus { color: #16a34a; }
