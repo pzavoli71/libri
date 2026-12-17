@@ -280,11 +280,15 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
 				<td><span class="headcol">Titolo:</span><?= $riga->TitoloLibro ?></td>
 				<td><span class="headcol">Descrizione:</span><?= $riga->DescLibro ?></td>
 				<td><span class="headcol">Mese:</span><?= $riga->MeseLibro ?>/<?= $riga->AnnoLibro ?></td>
-				<td><span class="headcol">Numero Rivista:</span><?= $riga->NumeroRivista ?></td>
+				<td><span class="headcol">Numero Rivista:</span>
+                                    <?php if (!empty($riga->NumeroRivista)) {?>                    
+                                        <a class="btn btn-success" title="Visualizza la rivista" target="_blank" href="https://win.adrirobot.it/nuova_elettronica/pdf/nuova-elettronica-<?=sprintf("%03d",$riga->NumeroRivista)?>.pdf"><?= $riga->NumeroRivista ?></a>
+                                    <?php }?>                                                    
+                                </td>
 				<td><span class="headcol">Numero Volume:</span><?= $riga->NumeroVolume ?></td>
 				<td><span class="headcol">Collana:</span><?=$riga->collana->DsCollana ?></td>
 				<td><span class="headcol">Tipo:</span><?=$riga->tipolibro->DsTipoLibro ?></td>
-		                <td>
+		                <td><span class="headcol">Componenti:</span>
                                 <?php $precval = 0;
                                     foreach ($riga->librotag as $value) {
                                         if ($value->tag->TpTag === 1 && $precval != $value->tag->IdTag) {
@@ -423,7 +427,7 @@ function IntestaTabellaContenuto() { ?>
 function RecordContenuto($rigarel, $pos) { ?>
 
    <tr id='RigaContenuto_<?=$pos?>' chiave='<?=$rigarel->IdContenuto?>' class="<?=fmod($pos,2) == 1?'rigaDispari':'rigaPari'; ?>">
-		<td class="tdbottonifrontali"><?= showToggleInrelations($rigarel,$pos,true) ?>	
+		<td class="tdbottonifrontali"><!--?= showToggleInrelations($rigarel,$pos,true) ?-->	
 			<?php echo common\controllers\BaseController::linkwin('Edit|fa-edit', 'libro/contenuto/view', ['IdContenuto'=>$rigarel->IdContenuto], 'Apri per modifica','caricaRelazione(this.atag)',['windowtitle'=>'Inserisci i parametri','windowwidth'=>'700']); ?>
 		</td>
 
@@ -439,7 +443,7 @@ function RecordContenuto($rigarel, $pos) { ?>
 
 		<td><span class="headcol">Nota:</span><?=$rigarel->NotaContenuto?></td>
 
-                <td>
+                <td><span class="headcol">Componenti:</span>
                                <?php $precval = 0;
                                     foreach ($rigarel->librotag as $value) {
                                     if ($value->tag->TpTag === 1 && $precval != $value->tag->IdTag) {

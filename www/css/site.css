@@ -280,7 +280,7 @@ td.relazione.closed {
     }
     .tabLista:not([class*=nomobile]) td:not(:empty) {
         min-height: 0px;
-        border:1px solid #e7e7e7;
+        border:1px solid #e7e7e7 !important;
     }    
     .imgdoc {
         max-width:95%;
