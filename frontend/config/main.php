@@ -83,7 +83,7 @@ return [
        'cookieconsent' => [
             'class' => '\pzavoli71\cookieconsent\Module',            
             'TextConsent' => [
-                    'Testo' => "<b>Journey</b> site and and Partners (“We”) use cookies, to operate our website, to show you personalized content and manage our objectives as a business.<br/> You can find out more about how we use cookies below.
+                    'Testo' => "<b>www.ricominciamoavivere.org/libri</b> site and and Partners (“We”) use cookies, to operate our website, to show you personalized content and manage our objectives as a business.<br/> You can find out more about how we use cookies below.
 You can allow all cookies, select them individually or decline them all.",            
             ],
             'LinkPolicy' => '/cookiepolicy.html',

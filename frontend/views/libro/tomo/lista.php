@@ -23,6 +23,10 @@ $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
             }",
             \yii\web\View::POS_READY
 );
+$this->registerJs(
+    "setTimeout(function() {AppGlob.resize2(window); $('#scripttimeout').remove();},300);",
+    yii\web\View::POS_READY,'my_script_id'
+);
 ?>
 
 <?php
@@ -283,10 +287,15 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
 		                <td>
                                 <?php $precval = 0;
                                     foreach ($riga->librotag as $value) {
-                                    if ($value->tag->TpTag === 1 && $precval != $value->tag->IdTag) {
-                                        echo($value->tag->NomeTag . ', ');                           
-                                        $precval = $value->tag->IdTag;
-                                    }
+                                        if ($value->tag->TpTag === 1 && $precval != $value->tag->IdTag) {
+                                            ?>             
+                                            <!--a class="btn" onclick="AppGlob.apriForm(this, 'index.php?r=libro/tomo/lista&TomoSearch[TagSearch]=<?=htmlspecialchars($value->tag->NomeTag)?>','',{width:900})" href="javascript:void(0)" title="Visualizza opzioni" aria-label="Update" data-pjax="0"--><!--?=htmlspecialchars($value->tag->NomeTag)?></a-->
+                                            <a class="btn" href="'index.php?r=libro/tomo/lista&TomoSearch[TagSearch]=<?=htmlspecialchars($value->tag->NomeTag)?>" target="_blank" title="Ricerca per questo Tag" aria-label="Update" data-pjax="0"><?=htmlspecialchars($value->tag->NomeTag)?></a>
+                                            <?php $precval = $value->tag->IdTag;
+                                        }                                        
+                                        //echo($value->tag->NomeTag . ', ');                           
+                                        //$precval = $value->tag->IdTag;
+                                    //}
                                 }?>                                    
                                 </td>
 			<!--td class="tdbottoni"-->
@@ -434,8 +443,11 @@ function RecordContenuto($rigarel, $pos) { ?>
                                <?php $precval = 0;
                                     foreach ($rigarel->librotag as $value) {
                                     if ($value->tag->TpTag === 1 && $precval != $value->tag->IdTag) {
-                                        echo($value->tag->NomeTag . ', ');                           
-                                        $precval = $value->tag->IdTag;
+                                        ?>             
+                                        <!--a class="btn btn-success" onclick="AppGlob.apriForm(this, 'index.php?r=libro/tomo/lista&TomoSearch[TagSearch]=<?=htmlspecialchars($value->tag->NomeTag)?>','',{width:800})" href="javascript:void(0)" title="Visualizza opzioni" aria-label="Update" data-pjax="0"--><!--?=htmlspecialchars($value->tag->NomeTag)?></a-->	                                                               
+                                        <a class="btn" href="'index.php?r=libro/tomo/lista&TomoSearch[TagSearch]=<?=htmlspecialchars($value->tag->NomeTag)?>" target="_blank" title="Ricerca per questo Tag" aria-label="Update" data-pjax="0"><?=htmlspecialchars($value->tag->NomeTag)?></a>
+                                        
+                                        <?php $precval = $value->tag->IdTag;
                                     }
                                 }?>                   
                 </td>

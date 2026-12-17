@@ -222,7 +222,7 @@ $isGuest = Yii::$app->user->isGuest;
             ) ?>
             <?= Html::a(
                 '<i class="fas fa-info-circle"></i>&nbsp; Ricerca i libri e riviste',
-                Url::to(['/libri/tomo/lista']),
+                Url::to(['/libro/tomo/lista']),
                 ['class' => 'btn btn-light']
             ) ?>
             <?php if ($isGuest): ?>
