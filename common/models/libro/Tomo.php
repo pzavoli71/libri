@@ -62,21 +62,21 @@ class Tomo extends \common\models\BaseModel
 	
 			'IdLibro' => 'Id Libro',
 	
-			'TitoloLibro' => 'Titolo Libro',
+			'TitoloLibro' => 'Titolo',
 	
-			'DescLibro' => 'Desc Libro',
+			'DescLibro' => 'Descrizione',
 	
-			'AnnoLibro' => 'Anno Libro',
+			'AnnoLibro' => 'Anno',
 	
-			'MeseLibro' => 'Mese Libro',
+			'MeseLibro' => 'Mese',
 	
-			'NumeroRivista' => 'Numero Rivista',
+			'NumeroRivista' => 'Numero',
 	
 			'NumeroVolume' => 'Numero Volume',
 	
-			'IdCollana' => 'Id Collana',
+			'IdCollana' => 'Collana',
 	
-			'TpLibro' => 'Tp Libro',
+			'TpLibro' => 'Tipo libro',
 	
             'ultagg' => 'Ultagg',
             'utente' => 'Utente',

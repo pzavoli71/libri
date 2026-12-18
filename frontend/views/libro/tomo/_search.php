@@ -31,21 +31,15 @@ use kartik\datecontrol\DateControl;
 
         <?= $form->field($model,'DescLibro')->textInput() ?>
 		
-	<?= $form->field($model,'AnnoLibro')->widget(\yii\widgets\MaskedInput::className(),
-			\frontend\controllers\BaseController::$MASK_INTEGER_PARAMS_WIDGET,
-	); ?>
+	<?= $form->field($model,'AnnoLibro')->textInput(['maxlength'=>5,'size'=>5]);?>
 		
-	<?= $form->field($model,'MeseLibro')->widget(\yii\widgets\MaskedInput::className(),
-			\frontend\controllers\BaseController::$MASK_INTEGER_PARAMS_WIDGET,
-	); ?>
+	<?= $form->field($model,'MeseLibro')->textInput(['maxlength'=>5,'size'=>5]);?>
 		
-        <?= $form->field($model,'NumeroRivista')->textInput() ?>
-        <?= $form->field($model,'ContenutoSearch')->textInput() ?>	
-        <?= $form->field($model,'TagSearch')->textInput() ?>	
+        <?= $form->field($model,'NumeroRivista')->textInput(['maxlength'=>5,'size'=>5]) ?>
+        <?= $form->field($model,'ContenutoSearch')->textInput(['maxlength'=>10])->label('Contenuto') ?>	
+        <?= $form->field($model,'TagSearch')->textInput(['maxlength'=>7,'size'=>7])->label('Componente') ?>	
         
-	<?= $form->field($model,'NumeroVolume')->widget(\yii\widgets\MaskedInput::className(),
-			\frontend\controllers\BaseController::$MASK_INTEGER_PARAMS_WIDGET,
-	); ?>
+	<?= $form->field($model,'NumeroVolume')->textInput(['maxlength'=>5,'size'=>5]); ?>
 		
 	<?= $form->field($model,'IdCollana')->dropDownList(
 			$combo['Collana'],           // Flat array ('id'=>'label')
