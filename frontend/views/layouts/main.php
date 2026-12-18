@@ -76,7 +76,7 @@ $this->registerJs("if ($.fn.button && $.fn.button.noConflict) {
         ['label' => 'Contact', 'url' => ['/site/contact'],'forall'=>'true'],
     ];
     if (Yii::$app->user->isGuest) {
-        $menuItems[] = ['label' => 'Admin', 'url' => '/admin/www','forall'=>'true'];
+        $menuItems[] = ['label' => 'Admin', 'url' => '/www/admin','forall'=>'true'];
         //$menuItems[] = ['label' => 'Signup', 'url' => ['/site/signup'],'forall'=>'true'];        
     } else {
         $menuItems[] = ['label' => 'Tipi libro', 'url' => ['/libro/tipolibro/lista','IdProfilo' => Yii::$app->user->identity->profilo->IdProfilo]];        
