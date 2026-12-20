@@ -49,7 +49,7 @@
     border-radius: var(--ab-radius);
     overflow: hidden;
     box-shadow: var(--ab-shadow);
-    background: #fff;
+    /*background: #fff;*/
 }
 
 /* Testata */
@@ -98,10 +98,11 @@
    (NON cambiare solo il colore del testo: su sfondo grigio resterebbe illeggibile.) */
 @media only screen and (max-width: 768px) {
     .tabLista:not([class*=nomobile]) span.headcol {
-        color: #ffffff !important;
-        background: linear-gradient(90deg, var(--ab-accent), var(--ab-accent-2)) !important;
-        border-radius: 5px;
+        color: #676767 !important;
+        /* background: linear-gradient(90deg, var(--ab-accent), var(--ab-accent-2)) !important; */
+        /* border-radius: 5px; */
         letter-spacing: .2px;
+        border: 1px solid #878787;        
     }
 }
 
@@ -121,12 +122,13 @@
 
 /* ---------- Pannelli relazione --------------------------------------- */
 .divRelazione {
+    /*
     border: 1px solid var(--ab-line);
     border-left: 4px solid var(--ab-accent);
     border-radius: 8px;
     background: #fcfcff;
     box-shadow: 0 1px 2px rgba(15,23,42,.05);
-    padding-bottom: 6px;
+    padding-bottom: 6px;*/
 }
 .titolorelaz {
     background: linear-gradient(90deg, var(--ab-accent-soft), #ffffff) !important;

@@ -241,7 +241,7 @@ td.relazione.closed {
         flex-direction: row;
         justify-content: space-around;
         flex-wrap: wrap;
-        margin-bottom: 10px;        
+        margin-bottom: 0px; /*22px;        */
     }
     .tabLista:not([class*=nomobile]) tr[id^=RigaRel] {
         display:block;
@@ -270,8 +270,8 @@ td.relazione.closed {
         display: block;
         font-weight: bold;
         border-radius: 5px;
-        color: #ffffff;
-        background-color: #737373;
+        /*color: #ffffff;*/
+        background-color: #ebebeb;
         width: 100%;
         padding: 3px;     
     }
@@ -280,7 +280,8 @@ td.relazione.closed {
     }
     .tabLista:not([class*=nomobile]) td:not(:empty) {
         min-height: 0px;
-        border:1px solid #e7e7e7 !important;
+        /*border:1px solid #e7e7e7 !important;*/
+        border:0px;
     }    
     .imgdoc {
         max-width:95%;
@@ -296,7 +297,7 @@ td.relazione.closed {
         vertical-align: middle;
     }    
     .tabLista:not([class*=nomobile]) .tdbottonifrontali .togglerelazione {
-        font-size:2em;
+        display:none;
     }    
     
     .tdRelazione.open > .divRelazione{

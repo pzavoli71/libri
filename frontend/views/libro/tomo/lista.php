@@ -264,7 +264,7 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
 			<th data-nomecol='IdCollana'>Collana</th>
 			<th data-nomecol='TpLibro'>Tipo</th>
 			<th data-nomecol='Tags'>Tags</th>
-
+                        <th></th>
 		</tr>
 		<!--td> Per i comandi sulla riga
 		</td-->
@@ -310,7 +310,10 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
 				<!--?php echo common\controllers\BaseController::linkcomandocondialog('Chiudi|fa-flag-checkered', 'busy/obiettivo/chiudilavoro',$rigarel->IdLavoro, ['IdLavoro'=>$rigarel->IdLavoro], 
 						'Apri per modifica'); ?-->                                        						
 			<!--/td-->
+                            <td class="tdbottoni">
+                                    <?= showToggleInrelations($riga,$pos,true) ?>	
 
+                            </td>
 			</tr>
 			<?= RelazioniTomo($riga,$pos) ?>                         
 			<?php $pos++;?>
@@ -359,7 +362,7 @@ function RelazioniTomo($riga, $rigapos) { ?>
 		</a>
 		<?php echo common\controllers\BaseController::linkwin('Aggiungi un Contenuto|fa-plus', 'libro/contenuto/create', [], 'Apri per inserimento','caricaRelazione(this.atag)',['windowtitle'=>'Inserisci i parametri','windowwidth'=>'700']); ?>
 		&#xA0;
-		<span class="titolo1">Relazione Contenuto</span>
+		<span class="titolo1">Contenuti</span>
 		<div class="btn_minimax" title="Minimizza"><i class="fa fa-window-minimize"></i></div>
 		</div>
 		<?php RelazioneTomo_Contenuto($riga,$rigapos) ?>
@@ -405,7 +408,6 @@ function RelazioneTomo_LibroTag($riga, $rigapos, $loadable = false) { ?>
 <?php 
 function IntestaTabellaContenuto() { ?>
 <tr>
-<th ></th>
 
      <th data-nomecol="TitoloContenuto" >Titolo</th>
 
@@ -416,6 +418,7 @@ function IntestaTabellaContenuto() { ?>
      <th data-nomecol="NotaContenuto" >Nota Contenuto</th>
      
      <th>Tags</th>
+     
 </tr>
 <?php } ?>	
 
@@ -427,9 +430,9 @@ function IntestaTabellaContenuto() { ?>
 function RecordContenuto($rigarel, $pos) { ?>
 
    <tr id='RigaContenuto_<?=$pos?>' chiave='<?=$rigarel->IdContenuto?>' class="<?=fmod($pos,2) == 1?'rigaDispari':'rigaPari'; ?>">
-		<td class="tdbottonifrontali"><!--?= showToggleInrelations($rigarel,$pos,true) ?-->	
-			<?php echo common\controllers\BaseController::linkwin('Edit|fa-edit', 'libro/contenuto/view', ['IdContenuto'=>$rigarel->IdContenuto], 'Apri per modifica','caricaRelazione(this.atag)',['windowtitle'=>'Inserisci i parametri','windowwidth'=>'700']); ?>
-		</td>
+		<!--td class="tdbottonifrontali"--><!--?= showToggleInrelations($rigarel,$pos,true) ?-->	
+			<!--?php echo common\controllers\BaseController::linkwin('Edit|fa-edit', 'libro/contenuto/view', ['IdContenuto'=>$rigarel->IdContenuto], 'Apri per modifica','caricaRelazione(this.atag)',['windowtitle'=>'Inserisci i parametri','windowwidth'=>'700']); --?>
+		<!--/td-->
 
 		<td><span class="headcol">Titolo Contenuto:</span><?=$rigarel->TitoloContenuto?></td>
 
@@ -455,10 +458,7 @@ function RecordContenuto($rigarel, $pos) { ?>
                                     }
                                 }?>                   
                 </td>
-		<!--td class="tdbottoni"-->
-			<!--?= showToggleInrelations($rigarel,$pos,true) ?-->	
-		
-		<!--/td-->
+
 		</tr >
 
 	<!-- RelazioniContenuto($rigarel,$pos)-->
