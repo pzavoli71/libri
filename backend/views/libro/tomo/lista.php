@@ -140,11 +140,11 @@ function richiestaComandoConDialog(nomecomando, chiave, dati, href,callback,star
 	// Qui posso variare il contenuto dell'area dati, aggiungendo attributi con nome e valore
 	// che verranno riportati alla servlet come parametri.
 	var chiavi = chiave.split('_');
-	dati.IdDocumento=chiavi[0];
+	dati.IdContenuto=chiavi[0];
 	$('#dialog').dialog({
 		autoOpen: true,
 		modal:true,
-		title:'Inserisci i parametri e premi ok',
+		title:'Inserisci il numero di pagina e premi ok',
 		position:{ my: 'top', at: 'top+150' },
 		width:600,
 		show: {
@@ -157,14 +157,8 @@ function richiestaComandoConDialog(nomecomando, chiave, dati, href,callback,star
       	},	
 		buttons: {
         	Ok: function() {
-				var NoteCompl = $( this ).find('#NoteCompl').val();
-				//var anno = $( this ).find('#AnnoCompl').val();
-				//var mese = $( this ).find('#MeseCompl').val();
-				dati.NotaLavoro = NoteCompl;
-                                dati.IdLavoro = chiave;
-				//dati.AnnoCompl=anno;
-				//dati.MeseCompl=mese;
-                                debugger;
+				var Pagina = $( this ).find('#Pagina').val();
+				dati.Pagina = Pagina;
 				startcomando(nomecomando,chiave, dati, callback);
           		$( this ).dialog( "close" );	
         	},
@@ -179,10 +173,13 @@ function richiestaComandoConDialog(nomecomando, chiave, dati, href,callback,star
 function richiestaComando(nomecomando, chiave, dati) {
 	// Qui posso variare il contenuto dell'area dati, aggiungendo attributi con nome e valore
 	// che verranno riportati alla servlet come parametri.
-	var valore = prompt('inserisci il comando per ',chiave);
+	// var valore = prompt('inserisci il comando per ',chiave);
 	//if ( nomecomando == 'busy/obiettivo/chiudilavoro') {
 	//	dati.IdLavoro = chiave;
 	//}	
+        debugger;
+	var chiavi = chiave.split('_');
+        dati.IdContenuto=chiavi[0];
 	dati.Cognome='xxxxx';
 	return true;
 }
@@ -190,11 +187,11 @@ function richiestaComando(nomecomando, chiave, dati) {
 // Funzione che gestisce il ritorno del comando
 function comandoTerminato(nomecomando, chiave, data, href, callback) {
 	function terminaComando() {
-		if ( nomecomando == 'busy/obiettivo/chiudilavoro') {
+		if ( nomecomando === 'libro/tomo/modificapagina') {
 			var id = nomecomando.replace(/\//g,'_');
 			id += '_' + chiave;                    
 			$a = $('#' + id);
-			//caricaRelazione($a);
+			caricaRelazione($a);
 		}                        
 	}
 	if ( data && data.error) {
@@ -211,7 +208,7 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
 
 <style>
 .cis-field-container label {
-	width:150px;
+	/*width:150px;*/
 }
 /*.cis-field-container .ValoreAttributo {
 	width:350px;
@@ -227,9 +224,9 @@ function comandoTerminato(nomecomando, chiave, data, href, callback) {
     
 	<!-- Dialog per richiesta parametri, normalmente invisibile -->
 	<div id="dialog" class="dialogcomando">
-        <div class="cis-field-container" id="CampoNoteCompl">
-            <label style="">Aggiungi una nota</label>
-            <div class="ValoreAttributo" style=""><textarea name="NoteCompl" class="cis-input-textarea" origvalue="seconda prova, spero che vada a buon fine" cols="30" rows="4" id="NoteCompl" title="" placeholder="inserisci una nota..."></textarea>
+        <div class="cis-field-container" id="CampoPagina">
+            <label style="">Indica il numero di pagina </label>
+            <div class="ValoreAttributo" style=""><input type="text" size="7" name="Pagina" class="form-control" id="Pagina" title="" placeholder="pagina..."/>
             </div>
         </div>					
     </div>
@@ -423,6 +420,7 @@ function IntestaTabellaContenuto() { ?>
      <th data-nomecol="NotaContenuto" >NotaContenuto</th>
      
      <th>Tags</th>
+     <th></th>
 </tr>
 <?php } ?>	
 
@@ -461,10 +459,13 @@ function RecordContenuto($rigarel, $pos) { ?>
                                     }
                                 }?>                   
                 </td>
-		<!--td class="tdbottoni"-->
+		<td class="tdbottoni">
+                    <?php echo common\controllers\BaseController::linkcomandocondialog('Cambia Pagina|fa-flag-checkered', 'libro/tomo/modificapagina',$rigarel->IdContenuto, ['IdContenuto'=>$rigarel->IdContenuto], 
+                                    'Apri per modifica'); ?>
+                    
 			<!--?= showToggleInrelations($rigarel,$pos,true) ?-->	
 		
-		<!--/td-->
+		<!/td>
 		</tr >
 
 	<!-- RelazioniContenuto($rigarel,$pos)-->

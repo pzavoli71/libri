@@ -4,6 +4,7 @@ namespace backend\controllers\libro;
 
 use common\models\libro\Tomo;
 use common\models\libro\TomoSearch;
+use common\models\libro\Contenuto;
 use yii\web\Controller;
 use frontend\controllers\BaseController;
 use yii\web\NotFoundHttpException;
@@ -207,6 +208,7 @@ class TomoController extends BaseController
 		throw new NotFoundHttpException('The requested page does not exist.');
 	}
     
+        
 	/**
 	* Load relazione
 	*
@@ -336,5 +338,28 @@ class TomoController extends BaseController
 				echo ">".$val."</option>";
 			}
 		}
-	}	
+	}
+        
+        public function actionModificapagina() {
+            $IdContenuto = $this->request->post('IdContenuto');
+            $Pagina = $this->request->post('Pagina');
+            $contenuto = $this->findContenuto($IdContenuto);            
+            $contenuto->Pagina = $Pagina;
+            $contenuto->save();      
+            return $this->asJson('Esecuzione terminata');
+        }
+        
+        /*
+	* @param int $IdContenuto Id 
+	* @return Contenuto the loaded model
+	* @throws NotFoundHttpException if the model cannot be found
+	*/
+	protected function findContenuto($IdContenuto)
+	{
+		if (($model = Contenuto::findOne($IdContenuto)) !== null) {
+			return $model;
+		}
+
+		throw new NotFoundHttpException('The requested page does not exist.');
+	}        
 }
